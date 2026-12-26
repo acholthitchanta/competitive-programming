@@ -1,78 +1,37 @@
 #include <bits/stdc++.h>
+// #define int long long;
 using namespace std;
 
 
 void solve(){
-
     int n;
     cin >> n;
+    vector<int> a(n);
+    for (auto &x : a) cin >> x;
 
-    queue<long long> arr;
+    vector<long long> arr;
+    map<int, long long> mp;
+    long long ans = 0;
 
-    for (int i = 0; i < n; i++){
-        long long num;
-        cin >> num;
-        arr.push(num);
+    for (int i = 0; i < n - 4; i++){
+
+        long long curr = a[i] + a[i + 2] - a[i + 4];
+        ans += mp[curr];
+
+        if (i >= 2 && curr == arr[i-2]) ans--;
+        if (i >= 4 && curr == arr[i-4]) ans--;
+
+        arr.push_back(curr);
+        mp[curr]++;
+
+
+
     }
 
-    stack<long long> arr2;
-
-    int i = 0;
-    //1st priority is if both sides of an idex exist, priority 2: if one of the sides is 1 
-    while (!arr.empty()){
-        if ((!arr2.empty() && arr.size() > 1) && arr.front() > 1){
-            arr2.top() += 1;
-            int added = arr.front();
-            arr.pop();
-            arr.front() += added - 1;
-        }
-        else if (!arr.empty()){
-            arr2.push(arr.front());
-            arr.pop();
-
-        }
-    }
-
-    arr = {};
-
-    //working same priority backwards
-    while (!arr2.empty()){
-        if ((!arr.empty() && arr2.size() > 1) && arr2.top() > 1){
-            arr.front() += 1;
-            int added = arr2.top();
-            arr2.pop();
-            arr2.top() += added - 1;
-        }
-        else if (!arr2.empty()){
-            arr.push(arr2.top());
-            arr2.pop();
-        }
-    }
+    cout << ans << "\n";
+    
 
 
-    while (arr.size() > 1 && arr.front() > 1){
-        long long front = arr.front();
-        arr.pop();
-        arr.front() += front - 1;
-    }
-
-    arr2 = {};
-
-    while (!arr.empty()){
-        arr2.push(arr.front());
-        arr.pop();
-    }
-
-    while (arr2.size() > 1 && arr2.top() > 1){
-        long long front = arr2.top();
-        arr2.pop();
-        arr2.top() += front - 1;
-    }
-
-    if (arr2.size() > 1){
-        cout << -1 << '\n';
-    }
-    else cout << arr2.top() << '\n';
 
 }
 
@@ -85,7 +44,7 @@ int main() {
 	freopen("input.txt","r",stdin);
 	freopen("output.txt","w",stdout);
 #endif
-	int t = 1;
+	int t;
 	cin >> t;
 	while(t--) {
 		solve();
